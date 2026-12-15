@@ -1,0 +1,24 @@
+{
+  "name": "sefirah-skills",
+  "version": "1.0.0",
+  "description": "Verification and prompt iteration skills: gdcro, pair-verify, verify-and-close, prompt-rebuild. Structured prompting, round-trip verification, and iterative prompt refinement.",
+  "author": {
+    "name": "Sefirah"
+  },
+  "repository": "https://github.com/sefirah/skills",
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "prompt-iteration",
+    "gdcro",
+    "pair-verify",
+    "verify-and-close",
+    "prompt-rebuild"
+  ],
+  "skills": [
+    "./skills/gdcro",
+    "./skills/pair-verify",
+    "./skills/verify-and-close",
+    "./skills/prompt-rebuild"
+  ]
+}
