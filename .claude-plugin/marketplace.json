@@ -1,0 +1,23 @@
+{
+  "name": "sefirah-skills",
+  "description": "Verification and prompt iteration skills for precise, composable AI work.",
+  "owner": {
+    "name": "Sefirah"
+  },
+  "plugins": [
+    {
+      "name": "sefirah-skills",
+      "source": "./",
+      "description": "Verification skills: gdcro, pair-verify, verify-and-close, prompt-rebuild. Structure prompts, verify outputs, audit criteria, iterate.",
+      "category": "verification",
+      "keywords": [
+        "verification",
+        "prompt-iteration",
+        "gdcro",
+        "pair-verify",
+        "verify-and-close",
+        "prompt-rebuild"
+      ]
+    }
+  ]
+}
