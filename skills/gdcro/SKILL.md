@@ -68,6 +68,7 @@ creative     // brainstorm, naming, prose
   → D = CHECKLIST (no fY exists)
 workflow     // many items, parent/child, audit, close
   → emit a prompt that NAMES verify-and-close
+  → MUST include CLOSE=true as a requirement in OUTPUT (gates closure)
 unknown      // unable to classify
   → treat as lossy, add to ASSUMED
 ```
@@ -108,6 +109,9 @@ REFS:
 OUTPUT:
   <shape, length, format>
   RETURN: STATUS: done|failed  VERDICT: pass|fail|amend
+  
+  [IF CLASS=workflow, add:]
+  CLOSE: true (required for closure. Omitting or setting to false results in draft mode.)
 ```
 
 Rules: `n/a` beats filler. For `creative` and `lossy` classes replace PAIR with a checklist.

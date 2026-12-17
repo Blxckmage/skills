@@ -112,8 +112,11 @@ VERDICT=fail    → retarget Ei (the evidence), never re-run FY on the same evid
 ## Parent gate
 
 ```ts
-all children ∈ {pass, amend} → PARENT closes (CLOSE=true) or is reported as closable (draft)
-any child = fail            → PARENT blocked; list blockers
+all children ∈ {pass, amend}      → gate 1: verdict check
+all children ENFORCEMENT=isolated  → gate 2: trust check (REQUIRED)
+                                     both pass → PARENT closes (CLOSE=true) or is reported as closable (draft)
+any child = fail                   → PARENT blocked; list blockers
+any child ENFORCEMENT≠isolated     → PARENT blocked; list children with reduced trust; require re-run in isolation
 UNBLOCKS : exact issue list from BLOCKS
 ```
 

@@ -111,10 +111,15 @@ EXTERNAL_CHECK: [facts about the outside world: addresses, prices, dates, names]
 ## Verdict rules
 
 ```ts
-PASS     → DROPPED = INVENTED = DRIFTED = ∅
-FAIL     → any non-empty
+PASS     → DROPPED = INVENTED = DRIFTED = ∅ AND EXTERNAL_CHECK = ∅
+         (if EXTERNAL_CHECK is non-empty, escalate to AMEND below)
+FAIL     → any of DROPPED, INVENTED, DRIFTED non-empty
 AMEND    → TASK_CLASS=lossy: compare KEY facts only; dropped non-key facts are expected, record them
+         OR EXTERNAL_CHECK non-empty: "External facts present (email, phone, address, etc). 
+            Verify these against reality before closing."
 NOT_APPLICABLE → creative work: no fY exists; fall back to a plain checklist
+
+ESCALATION: If PASS ∧ EXTERNAL_CHECK ≠ ∅, return AMEND + note to verify external facts
 ```
 
 ## Split protocol
@@ -137,7 +142,9 @@ PAIR a→b→a'
   DROPPED     : [...]
   INVENTED    : [...]
   DRIFTED     : [...]
-  EXTERNAL_CHECK : [...]      // closes ≠ true: verify these against reality
+  EXTERNAL_CHECK : [facts about the outside world: email, phone, address, date, name, price]
+                   if present AND VERDICT=PASS: VERDICT escalates to AMEND
+                   note: "External facts require manual verification. See EXTERNAL_CHECK list."
   RETARGET    : fX with <what to strengthen>   // only on FAIL
 ```
 
