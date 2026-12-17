@@ -37,10 +37,23 @@ You verify. You do not rebuild.
 ```
 VERIFY PARENT=#<n> CHILDREN=#a..#b PINS=<sha>,<sha> [CLOSE=true]
   CLAIMED: <optional evidence table, treated as hypotheses>
-  DESIGN : <optional constraints, e.g. "no local cache (#1)">
+  DESIGN : <optional constraints, e.g. "no local cache (see #42)">
+           MUST cite evidence: #issue, commit:<hash>, or excerpt-N
+           Bare claims (e.g., "no local cache" with no citation) are rejected
 ```
 
 Params, not content. The specific case (issue numbers, commits) is one invocation, never part of the skill.
+
+DESIGN constraint validation (after fix):
+  Valid evidence types (pick one):
+    - #<issue_number>  : "no local cache (see #42)"
+    - commit:<hash>    : "no local cache (commit abc123def)"
+    - excerpt-N       : "no local cache (excerpt-1: architecture doc)"
+  Invalid (rejected):
+    - Bare claim      : "no local cache"
+    - Vague reference : "no local cache (see docs)"
+  
+  If DESIGN constraint lacks evidence, closer rejects it and asks for citation.
 
 ## State Model
 

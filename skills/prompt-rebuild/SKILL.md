@@ -92,8 +92,17 @@ say so in the changelog and keep the previous version marked as the safe rollbac
 
 ```ts
 REPEAT_COUNT[failure_sig] ≥ 3
-  → STOP editing wording
+  → old rule (identical signatures)
+  
+SHARED_FIELD detection (after fix):
+  If same field appears in 2+ failures with DIFFERENT failure classes
+    Example: DROPPED:units, DRIFTED:units, INVENTED:units (all touch "units", different classes)
+  → STOP editing wording immediately (don't wait for 3 identical sigs)
   → report: the design is the problem, not the phrasing
+  → root cause is likely:
+      floating REFS (source is not pinned exactly)
+      incomplete CONTEXT (missing rule about what field means)
+      conflicted OUTPUT spec (shape/format is unclear)
   → options (pick the likely one, list the rest):
       reclassify : task is not preserving (use a checklist, not a pair)
       split      : one prompt is doing two jobs (compose two smaller ones)

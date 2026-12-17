@@ -153,6 +153,28 @@ Run only when the user asks, or CLASS=workflow. fY: from the emitted prompt alon
 recover the user's original intent? If not, the prompt lost something. Fix and re-emit once.
 In a plain chat this cannot be enforced; say so and suggest a fresh session.
 
+## Loop prevention (after fix)
+
+If the same prompt is re-invoked to gdcro 3+ times without substantial change:
+  → You have been asked to reclassify or regenerate the same prompt multiple times
+  → This suggests the root cause is task design, not prompt phrasing
+  
+Escalate instead of re-emitting:
+```
+gdcro has been invoked on this prompt 3+ times. This suggests:
+
+1. The task may not be preserving (requires a checklist, not pair-verify)
+2. REFS are floating/ambiguous (need exact pins: commit hash, not bare URL)
+3. GOAL/DONE WHEN are still vague (need testable criterion)
+4. Scope is too broad (consider splitting into smaller prompts)
+
+Recommendation: Don't re-prompt this. Instead:
+  - Reclassify: Is this really preserving? Or lossy? Or creative?
+  - Pin sources: Move from bare links to commit hashes or pasted excerpts
+  - Simplify: Can you make GOAL + DONE WHEN more testable?
+  - Split: Can this be two separate prompts?
+```
+
 ## Worked shape (what "efficient" looks like)
 
 Request: "turn this order message into JSON, don't lose anything"
