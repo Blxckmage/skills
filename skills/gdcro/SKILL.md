@@ -38,7 +38,7 @@ pure, closed, and checkable. Nothing it needs lives outside it.
 
 ```
 REQUEST   : <raw user text>
-CLASS     : preserving | lossy | workflow        # closed registry
+CLASS     : preserving | lossy | creative | workflow | unknown
 FIELDS    : G D C R O → filled | assumed | asked | n/a
 REF_PINS  : [{ ref, pin, use, authority }]
 ROUTES    : [pair-verify?, verify-and-close?]
@@ -68,7 +68,8 @@ creative     // brainstorm, naming, prose
   → D = CHECKLIST (no fY exists)
 workflow     // many items, parent/child, audit, close
   → emit a prompt that NAMES verify-and-close
-unknown      → treat as lossy, add to ASSUMED
+unknown      // unable to classify
+  → treat as lossy, add to ASSUMED
 ```
 
 ## Pin registry (closed, strongest → weakest)

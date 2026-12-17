@@ -68,9 +68,9 @@ DIFF input    : FACTS_A + FACTS_A_PRIME ONLY
 
 ```ts
 isolated    // Claude Code or any setup with subagents: FY runs in a fresh context given b only
-unenforced  // plain chat: FY cannot be isolated
-  → tell the user: open a new session, paste b only, run fY, paste a' back
-  → if run inline anyway: stamp VERDICT with ENFORCEMENT=unenforced (reduced trust)
+            // Scripts enforce this: scripts/fy.py (fY in isolation), scripts/diff.py (deterministic)
+unenforced  // plain chat: FY cannot be isolated (deprecated; use scripts instead)
+  → use scripts/fy.py with --api-key to run fY in a fresh API call
 ```
 
 ═══════════════════════════════════════════════════
@@ -95,8 +95,12 @@ RETURN : STATUS: done|failed A_PRIME: <text> FACTS: [...]
 AGENT SUBGRAPH — DIFF
 ═══════════════════════════════════════════════════
 INPUT : FACTS_A, FACTS_A_PRIME
-TASK : match by meaning. Classify each fact:
-MATCHED in both, same value
+TASK : Use scripts/diff.py for deterministic comparison. Normalizes:
+  - Case folding, whitespace, unit aliases (5 days ≈ 5d)
+  - Exact JSON equality for all facts
+  - Falls back to LLM matching only for unmatched facts
+Classify each fact:
+MATCHED in both, same value (after normalization)
 DROPPED in a, absent in a'
 INVENTED in a', absent in a
 DRIFTED same subject+attr, different value
@@ -140,4 +144,10 @@ PAIR a→b→a'
 ## Limits
 
 A shared misunderstanding passes both directions. A pair that closes means "consistent",
-never "correct". Anything in EXTERNAL_CHECK still needs verification against the world.
+never "correct". 
+
+**Determinism:** scripts/diff.py enforces set equality (PASS ⇔ DROPPED = INVENTED = DRIFTED = ∅)
+with normalization. This makes the verdict reproducible and eliminates LLM variance on exact matches.
+
+**External facts:** Anything in EXTERNAL_CHECK still needs verification against the world.
+The DIFF script flags them but does not validate them. That boundary is permanent.
