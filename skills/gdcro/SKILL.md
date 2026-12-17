@@ -115,7 +115,27 @@ OUTPUT:
 ```
 
 Rules: `n/a` beats filler. For `creative` and `lossy` classes replace PAIR with a checklist.
-Reply = this block, then one line: `ASSUMED: <comma-separated defaults>` (omit if none). Nothing else.
+
+**Output structure (after fix):**
+1. ASSUMED header comment (embedded in prompt for downstream visibility)
+2. Full GDCRO prompt block (GOAL, DONE WHEN, CONTEXT, REFS, OUTPUT)
+3. One line: `ASSUMED: <defaults>` (documentation for user)
+
+The ASSUMED header is machine-readable: downstream skills (pair-verify, verify-and-close) extract it
+even when run in isolation or in a fresh session, preserving authority rules and field alias mappings.
+
+Header format:
+```
+<!-- GDCRO_ASSUMED
+<each assumed default on its own line>
+
+GDCRO_REF_PINS:
+  <ref>: pin=<…> authority=<wins|hint|style-only>
+  ...
+-->
+```
+
+Then the full prompt follows.
 
 ## INTAKE gate
 

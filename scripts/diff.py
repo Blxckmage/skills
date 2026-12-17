@@ -54,6 +54,39 @@ class FactNormalizer:
         "mile": "miles", "mi": "miles",
     }
 
+    # Field alias mappings (normalize extraction style differences)
+    FIELD_ALIASES = {
+        # Age-related
+        "age": "age",
+        "years_old": "age",
+        "age_years": "age",
+        "years": "age",
+        "age_in_years": "age",
+
+        # Name-related
+        "name": "name",
+        "full_name": "name",
+        "person_name": "name",
+        "display_name": "name",
+
+        # Date-related
+        "date": "date",
+        "created_date": "date",
+        "creation_date": "date",
+        "date_created": "date",
+
+        # Email-related
+        "email": "email",
+        "email_address": "email",
+        "contact_email": "email",
+
+        # Count/quantity
+        "count": "count",
+        "quantity": "count",
+        "num": "count",
+        "number": "count",
+    }
+
     # Externality markers (facts about the outside world)
     EXTERNAL_PATTERNS = [
         r"email|@",
@@ -70,6 +103,12 @@ class FactNormalizer:
         """Check if a fact is about the outside world."""
         combined = f"{subject}|{attr}|{value}".lower()
         return any(re.search(pattern, combined) for pattern in FactNormalizer.EXTERNAL_PATTERNS)
+
+    @staticmethod
+    def normalize_field(field_name: str) -> str:
+        """Normalize field name to canonical form."""
+        normalized = field_name.lower().strip()
+        return FactNormalizer.FIELD_ALIASES.get(normalized, normalized)
 
     @staticmethod
     def normalize_value(value: Any) -> str:
@@ -95,7 +134,7 @@ class FactNormalizer:
     def normalize_fact(fact: Dict[str, str]) -> Tuple[str, str, str]:
         """Return (subject, attr, value) normalized for comparison."""
         subject = fact.get("subject", "").strip().lower()
-        attr = fact.get("attr", "").strip().lower()
+        attr = FactNormalizer.normalize_field(fact.get("attr", ""))
         value = FactNormalizer.normalize_value(fact.get("value", ""))
         return (subject, attr, value)
 

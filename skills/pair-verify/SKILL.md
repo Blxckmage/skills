@@ -95,15 +95,23 @@ RETURN : STATUS: done|failed A_PRIME: <text> FACTS: [...]
 AGENT SUBGRAPH — DIFF
 ═══════════════════════════════════════════════════
 INPUT : FACTS_A, FACTS_A_PRIME
-TASK : Use scripts/diff.py for deterministic comparison. Normalizes:
-  - Case folding, whitespace, unit aliases (5 days ≈ 5d)
-  - Exact JSON equality for all facts
-  - Falls back to LLM matching only for unmatched facts
-Classify each fact:
+
+PRE-PROCESS (after fix):
+  1. If prompt contains <!-- GDCRO_ASSUMED comment, extract field alias map
+  2. Normalize all field names in both FACTS_A and FACTS_A_PRIME using alias map
+     E.g., age, years_old, age_years all normalize to "age"
+     E.g., name, full_name, person_name all normalize to "name"
+  3. Apply scripts/diff.py for deterministic comparison:
+     - Case folding, whitespace, unit aliases (5 days ≈ 5d)
+     - Field alias normalization (above)
+     - Exact JSON equality for all facts
+     - Falls back to LLM matching only for unmatched facts after normalization
+
+TASK : Classify each normalized fact:
 MATCHED in both, same value (after normalization)
 DROPPED in a, absent in a'
 INVENTED in a', absent in a
-DRIFTED same subject+attr, different value
+DRIFTED same subject+attr, different normalized value
 RETURN : STATUS: done|failed VERDICT: PASS|FAIL DROPPED: [...] INVENTED: [...] DRIFTED: [...]
 EXTERNAL_CHECK: [facts about the outside world: addresses, prices, dates, names]
 ═══════════════════════════════════════════════════
